@@ -1,0 +1,34 @@
+name: 贡献一句骂
+description: 你骂 AI 骂出来的规矩，也放进手册
+title: "[骂] "
+labels: ["新规矩"]
+body:
+  - type: textarea
+    id: said
+    attributes:
+      label: 你怎么骂的
+      description: 越像人话越好
+      placeholder: 跟地摊货似的，九块九还包邮
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 病根是什么
+      description: 后来发现到底错在哪儿
+      placeholder: 光从正面打，拍出来是平的
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: 规矩，还有怎么查
+      description: 拿什么量，多少算过
+      placeholder: 别顺光。太阳和镜头的夹角不超过 120°
+    validations:
+      required: true
+  - type: textarea
+    id: pics
+    attributes:
+      label: 改前改后
+      description: 有图就贴，最能说明问题

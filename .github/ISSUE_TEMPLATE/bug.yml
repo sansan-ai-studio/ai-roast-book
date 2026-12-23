@@ -1,0 +1,24 @@
+name: 体检跑不起来
+description: 报错了，或者量出来的数不对
+title: "[问题] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: cmd
+    attributes:
+      label: 你跑的是哪一句
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: out
+    attributes:
+      label: 它回了什么
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 什么系统，Python 多少
+      placeholder: Windows 11，Python 3.12

@@ -19,12 +19,14 @@
       "pattern": "^[\\u4e00-\\u9fff][0-9]{2}$",
       "description": "章的第一个字加两位数，例：画03"
     },
-    "章": { "type": "string", "enum": [ "画面", "动效和剪辑", "声音", "稿子和标题" ] },
+    "章": { "type": "string", "enum": [ "画面", "动效和剪辑", "声音", "稿子和标题", "汇报和PPT", "聊天" ] },
     "骂的话": { "type": "string", "description": "怎么骂的，越像人话越好" },
     "病根": { "type": "string", "description": "到底错在哪儿" },
     "翻译成数": { "type": "string", "description": "从多少改到多少" },
     "规矩": { "type": "string", "description": "以后怎么做" },
     "怎么查": { "type": "string", "description": "拿什么量，多少算过" },
-    "一句话": { "type": "string", "maxLength": 14 }
+    "一句话": { "type": "string", "maxLength": 14 },
+    "什么时候": { "type": "string", "description": "可以不写。碰上什么事用这一条，例：让它写总结" },
+    "抄走": { "type": "string", "description": "可以不写。能直接贴给 AI 的一句话，写了就会出现在 体检.html 的首页" }
   }
 }

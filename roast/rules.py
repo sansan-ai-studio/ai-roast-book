@@ -1,4 +1,4 @@
-"""读错题本：43 条规矩，加上你自己骂出来的。"""
+"""读错题本：里面的规矩，加上你自己骂出来的。"""
 from __future__ import annotations
 
 import json
@@ -11,7 +11,7 @@ BOOK = ROOT / "rules" / "rules.json"
 MINE = ROOT / "notebook" / "我的错题.md"
 
 # 每种活儿该查哪几章
-CHAPTERS = {"image": ("画面",), "video": ("画面", "动效和剪辑", "声音"), "script": ("稿子和标题", "声音")}
+CHAPTERS = {"image": ("画面",), "video": ("画面", "动效和剪辑", "声音"), "script": ("稿子和标题", "声音"), "slides": ("汇报和PPT",)}
 
 
 @lru_cache(maxsize=1)

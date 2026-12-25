@@ -10,7 +10,20 @@
 
 A notebook of mistakes for your AI. Every time you tell it "this looks cheap", the complaint becomes a rule it can measure. Before it hands you the next piece of work, it checks itself against the notebook, fixes what fails, and only then shows you.
 
-It was built while making videos with AI: 43 rounds of real complaints about pictures, editing, sound and scripts, each one turned into a cause, a rule and a way to check it.
+It was built while making videos with AI. Fifty-three rules so far, for pictures, editing, sound, scripts, slides and plain chatting, each with the complaint behind it, the cause, and a way to check it.
+
+**In a hurry?** Copy one line and paste it to your AI:
+
+| When | Say this |
+|---|---|
+| It writes your yearly review | Too even. Let long parts be long and short parts be short. Something went wrong this year: ___. Put that in too. |
+| It makes your slides | One slide, one thing. Put the rest in the notes, I will say it myself. |
+| It writes a greeting | No good wishes. Just mention one thing we did together: ___. Two sentences, the way I text. |
+| Your child brings homework | Don't give the answer. Ask one question at a time and wait for the reply. |
+| You ask "is this any good?" | No praise yet. Name the three worst parts first. |
+| It apologises to you | Don't make it up. Do you have any evidence? If not, just say no. |
+
+**Want a check?** Download [体检.html](体检.html), double-click it, and drop a .pptx in. It marks the crowded pages and writes the complaint for you to paste back to your AI. One file, nothing to install, nothing uploaded. (The page is in Chinese; the slide checks work for any language.)
 
 <p align="center">
   <img src="docs/demo.webp" alt="The first version has two faults, the last one has none" width="860">
@@ -33,12 +46,14 @@ It was built while making videos with AI: 43 rounds of real complaints about pic
 | "Isn't this 3D animation from ten years ago?" | Too few objects | Ten times the detail | 726,963 → 6,281,933 parts in the city |
 | "Not one person in the street. Is it haunted?" | Afraid of ugly people, so none | A big scene needs life | 0 → 3,901 people, plus 159 camels |
 | "Is this an animation or a slideshow?" | Half the time nothing moves | Under 21 % dead time | 47.2 % → 20.2 % |
+| "So many words. Who can read that?" | Seven topics on one slide | One slide, one thing | 243 → 18 characters |
 | "You talk and talk. What do I get?" | The benefit comes too late | Say it early | character 385 → 22 |
 
 ## The report
 
 One command, one page: how many faults, where they are, the complaint behind each rule, and what to change. It is a single HTML file, and everything runs on your machine.
 
+<img src="docs/report-ppt.jpg" alt="slide report">
 <img src="docs/report-image.jpg" alt="picture report">
 <img src="docs/report-video.jpg" alt="video report">
 <img src="docs/report-script.jpg" alt="script report">
@@ -54,6 +69,7 @@ One command, one page: how many faults, where they are, the complaint behind eac
 ```bash
 pip install -r requirements.txt
 
+python -m roast slides.pptx --open
 python -m roast new.jpg --before old.jpg --open
 python -m roast film.mp4 --open          # needs ffmpeg
 python -m roast script.txt --open        # word checks are for Chinese scripts

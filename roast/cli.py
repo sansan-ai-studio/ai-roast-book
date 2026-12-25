@@ -1,4 +1,4 @@
-"""命令行入口：python -m roast <图|片子|稿子>"""
+"""命令行入口：python -m roast <图|片子|稿子|PPT>"""
 from __future__ import annotations
 
 import argparse
@@ -14,12 +14,13 @@ from . import __version__, report, rules
 IMAGE = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 VIDEO = {".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v"}
 SCRIPT = {".txt", ".md"}
+SLIDES = {".pptx", ".pptm", ".potx"}
 
 
 def parse(argv: list[str] | None) -> argparse.Namespace:
     p = argparse.ArgumentParser(prog="roast", description="交活之前，先照着错题本查一遍。", formatter_class=argparse.RawDescriptionHelpFormatter,
-                                epilog="例子：\n  python -m roast 片子.mp4\n  python -m roast 新图.jpg --before 旧图.jpg\n  python -m roast 稿子.txt --benefit 开源 --previous 上一条.txt\n  python -m roast note 像地摊货 --why 光从正面打 --rule 别顺光 --check 夹角不超过120度")
-    p.add_argument("file", type=Path, help="一张图、一条片子，或者一篇稿子")
+                                epilog="例子：\n  python -m roast 片子.mp4\n  python -m roast 新图.jpg --before 旧图.jpg\n  python -m roast 稿子.txt --benefit 开源 --previous 上一条.txt\n  python -m roast 年终汇报.pptx\n  python -m roast note 像地摊货 --why 光从正面打 --rule 别顺光 --check 夹角不超过120度")
+    p.add_argument("file", type=Path, help="一张图、一条片子、一篇稿子，或者一份 PPT")
     p.add_argument("--before", type=Path, help="改之前的那张图，放一起比")
     p.add_argument("--benefit", help="稿子里给观众的好处是哪个词")
     p.add_argument("--previous", type=Path, help="上一条稿子，查重合")
@@ -47,8 +48,14 @@ def inspect(a: argparse.Namespace) -> dict:
         from . import script
 
         r = script.inspect(a.file, a.benefit, a.previous)
+    elif kind in SLIDES:
+        from . import slides
+
+        r = slides.inspect(a.file)
+    elif kind == ".ppt":
+        raise SystemExit("这是老格式的 .ppt。用 PowerPoint 或者 WPS 打开，另存为 .pptx 再来。")
     else:
-        raise SystemExit(f"不认识这种文件：{a.file.suffix}。图、片子（mp4/mov）、稿子（txt/md）都行。")
+        raise SystemExit(f"不认识这种文件：{a.file.suffix}。图、片子（mp4/mov）、稿子（txt/md）、PPT（pptx）都行。")
 
     book = {**rules.book(), **{x["编号"]: x for x in rules.mine()}}
     used = {c["rule"] for c in r["checks"]}
@@ -98,7 +105,9 @@ def main(argv: list[str] | None = None) -> int:
     r = inspect(a)
     if a.json:
         slim = {k: v for k, v in r.items() if k not in ("picture", "strip")}
-        slim["meta"] = {k: v for k, v in r["meta"].items() if k not in ("motion", "heat", "text")}
+        slim["meta"] = {k: v for k, v in r["meta"].items() if k not in ("motion", "heat", "text", "slides")}
+        if r["kind"] == "slides":
+            slim["pages"] = [{k: v for k, v in p.items() if k not in ("shapes", "bg")} for p in r["meta"]["slides"]]
         if "before" in r:
             slim["before"] = {"file": r["before"]["file"], "checks": r["before"]["checks"]}
         print(json.dumps(slim, ensure_ascii=False, indent=1))

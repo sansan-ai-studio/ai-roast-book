@@ -16,7 +16,7 @@
 
 | 改哪儿 | 写什么 |
 |---|---|
-| `rules/01`–`04` | 给人看的那一条 |
+| `rules/01`–`06` | 给人看的那一条 |
 | `rules/rules.json` | 给程序读的同一条，格式照 `schema/rule.schema.json` |
 | `README.md` 的规矩表 | 加一行 |
 
